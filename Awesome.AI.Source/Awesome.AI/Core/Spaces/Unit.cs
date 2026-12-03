@@ -105,7 +105,18 @@ namespace Awesome.AI.Core.Spaces
                     case MECHANICS.CIRCUIT_2_LOW:
                         res = UIget("will").LowZero(); break;
                     case MECHANICS.TUGOFWAR_LOW:
-                        res = UIget("will").HighZero(); break;
+                        /*res = (UIget("will").HighZero() + 
+                            UIget("conflict").HighZero() + 
+                            UIget("commitment").HighZero() + 
+                            UIget("adaptation").HighZero() + 
+                            UIget("activation").HighZero() + 
+                            UIget("influence").HighZero());
+                        res = res / 6;*/
+                        double upper = 245.0d; //sqrt(60000)
+
+                        res = this.ToVector6D().magnitude;
+                        res = mind.calc.Normalize(res, 0.0d, upper, 0.0d, 100.0d);
+                        break;
                     case MECHANICS.BALLONHILL_LOW:
                         res = UIget("will").LowZero(); break;
                     default: throw new Exception("UNIT, Variable");
@@ -466,28 +477,28 @@ namespace Awesome.AI.Core.Spaces
             {
                 case < CONST.MIN + CONST.MIN: mind.access.UNITS_REM(false, this); break;
                 case > CONST.MAX - CONST.MIN: mind.access.UNITS_REM(false, this); break;
-                default: UIset("conflict", _new.zz); return;
+                default: UIset("commitment", _new.zz); return;
             }
 
             switch (_new.ww)
             {
                 case < CONST.MIN + CONST.MIN: mind.access.UNITS_REM(false, this); break;
                 case > CONST.MAX - CONST.MIN: mind.access.UNITS_REM(false, this); break;
-                default: UIset("conflict", _new.ww); return;
+                default: UIset("adaptation", _new.ww); return;
             }
 
             switch (_new.vv)
             {
                 case < CONST.MIN + CONST.MIN: mind.access.UNITS_REM(false, this); break;
                 case > CONST.MAX - CONST.MIN: mind.access.UNITS_REM(false, this); break;
-                default: UIset("conflict", _new.vv); return;
+                default: UIset("activation", _new.vv); return;
             }
 
             switch (_new.uu)
             {
                 case < CONST.MIN + CONST.MIN: mind.access.UNITS_REM(false, this); break;
                 case > CONST.MAX - CONST.MIN: mind.access.UNITS_REM(false, this); break;
-                default: UIset("conflict", _new.uu); return;
+                default: UIset("influence", _new.uu); return;
             }
         }
 
